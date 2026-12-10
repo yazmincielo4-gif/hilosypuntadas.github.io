@@ -1,1458 +1,574 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Taller de Costura Hilos y Puntadas | Confección y Arreglos</title>
-  <style>
-    :root {
-      --primary: #8b2635;       /* Borgoña textil elegante */
-      --primary-dark: #5e1722;
-      --primary-light: #fdf2f4;
-      --secondary: #1e293b;     /* Azul pizarra moderno */
-      --accent: #d99b26;        /* Dorado hilo */
-      --accent-light: #fffbeb;
-      --whatsapp: #25d366;
-      --whatsapp-dark: #1da851;
-      --instagram: #e1306c;
-      --tiktok: #000000;
-      --bg: #f8fafc;
-      --text: #334155;
-      --muted: #64748b;
-      --white: #ffffff;
-      --border: #e2e8f0;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
-
-    /* BARRA DE ANUNCIO SUPERIOR */
-    .top-bar {
-      background: linear-gradient(90deg, var(--primary-dark), var(--primary), var(--primary-dark));
-      color: var(--white);
-      text-align: center;
-      padding: 9px 15px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      letter-spacing: 0.4px;
-    }
-
-    .top-bar span {
-      color: #fde047;
-    }
-
-    /* MENÚ DE NAVEGACIÓN */
-    .navbar {
-      background-color: var(--white);
-      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      padding: 14px 20px;
-    }
-
-    .nav-container {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .logo {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 20px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--secondary);
-      font-weight: 600;
-      font-size: 0.92rem;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--primary);
-    }
-
-    .nav-socials {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding-left: 14px;
-      border-left: 1px solid var(--border);
-    }
-
-    .nav-social-icon {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background-color: var(--bg);
-      color: var(--secondary);
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .nav-social-icon.ig:hover {
-      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-      color: var(--white);
-      transform: translateY(-2px);
-    }
-
-    .nav-social-icon.tt:hover {
-      background-color: var(--tiktok);
-      color: var(--white);
-      transform: translateY(-2px);
-    }
-
-    /* PORTADA / HERO */
-    .hero {
-      background: linear-gradient(135deg, rgba(30, 41, 59, 0.96) 0%, rgba(139, 38, 53, 0.94) 100%);
-      color: var(--white);
-      padding: 75px 20px 85px 20px;
-      text-align: center;
-      position: relative;
-    }
-
-    .hero-content {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    .hero-pill {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      color: #fde68a;
-      padding: 6px 18px;
-      border-radius: 50px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-size: 2.8rem;
-      line-height: 1.2;
-      margin-bottom: 18px;
-      font-weight: 800;
-    }
-
-    .hero h1 span {
-      color: #fbbf24;
-    }
-
-    .hero p {
-      font-size: 1.15rem;
-      color: #e2e8f0;
-      margin-bottom: 30px;
-      max-width: 680px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .hero-buttons {
-      display: flex;
-      justify-content: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .hero-socials {
-      margin-top: 24px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-size: 0.9rem;
-      color: #cbd5e1;
-    }
-
-    .hero-social-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 15px;
-      border-radius: 50px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: var(--white);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.85rem;
-      transition: all 0.2s ease;
-    }
-
-    .hero-social-pill:hover {
-      background: var(--white);
-      color: var(--secondary);
-      transform: translateY(-2px);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 13px 28px;
-      border-radius: 50px;
-      font-weight: 700;
-      text-decoration: none;
-      font-size: 0.98rem;
-      transition: all 0.25s ease;
-      cursor: pointer;
-      border: none;
-    }
-
-    .btn-whatsapp {
-      background-color: var(--whatsapp);
-      color: var(--white);
-      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35);
-    }
-
-    .btn-whatsapp:hover {
-      background-color: var(--whatsapp-dark);
-      transform: translateY(-2px);
-    }
-
-    .btn-outline {
-      background-color: rgba(255,255,255,0.08);
-      color: var(--white);
-      border: 2px solid var(--white);
-    }
-
-    .btn-outline:hover {
-      background-color: var(--white);
-      color: var(--secondary);
-    }
-
-    /* FRANJA DE PILARES */
-    .trust-strip {
-      max-width: 1080px;
-      margin: -38px auto 30px auto;
-      padding: 0 20px;
-      position: relative;
-      z-index: 10;
-    }
-
-    .trust-grid {
-      background: var(--white);
-      border-radius: 16px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      padding: 26px;
-      gap: 20px;
-      text-align: center;
-      border-bottom: 4px solid var(--accent);
-    }
-
-    .trust-item h4 {
-      color: var(--primary);
-      font-size: 1.08rem;
-      margin-bottom: 5px;
-    }
-
-    .trust-item p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    /* CONTENEDORES Y CABECERAS DE SECCIÓN */
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 45px 20px;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 40px;
-    }
-
-    .section-header span {
-      color: var(--primary);
-      font-weight: 700;
-      text-transform: uppercase;
-      font-size: 0.82rem;
-      letter-spacing: 1.4px;
-      background: var(--primary-light);
-      padding: 4px 12px;
-      border-radius: 20px;
-    }
-
-    .section-header h2 {
-      font-size: 2.1rem;
-      color: var(--secondary);
-      margin-top: 10px;
-      margin-bottom: 8px;
-    }
-
-    .section-header p {
-      color: var(--muted);
-      max-width: 660px;
-      margin: 0 auto;
-    }
-
-    /* SECCIÓN SOBRE NOSOTROS */
-    .about-box {
-      background: var(--white);
-      border-radius: 20px;
-      padding: 40px;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.05);
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 35px;
-      align-items: center;
-      border: 1px solid var(--border);
-    }
-
-    .about-text h3 {
-      font-size: 1.65rem;
-      color: var(--secondary);
-      margin-bottom: 14px;
-    }
-
-    .about-text p {
-      margin-bottom: 15px;
-      color: var(--text);
-      font-size: 0.98rem;
-    }
-
-    .about-highlights {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 20px;
-    }
-
-    .highlight-badge {
-      background: var(--bg);
-      padding: 12px 15px;
-      border-radius: 10px;
-      border-left: 4px solid var(--primary);
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--secondary);
-    }
-
-    .about-visual {
-      background: linear-gradient(145deg, var(--primary-light), #f8d7de);
-      border-radius: 16px;
-      padding: 35px 25px;
-      text-align: center;
-      border: 2px dashed var(--primary);
-    }
-
-    .about-icon-big {
-      font-size: 4.5rem;
-      margin-bottom: 12px;
-      display: block;
-    }
-
-    .about-visual h4 {
-      color: var(--primary);
-      font-size: 1.25rem;
-      margin-bottom: 6px;
-    }
-
-    .about-visual p {
-      font-size: 0.9rem;
-      color: var(--secondary);
-    }
-
-    /* FILTROS DEL CATÁLOGO */
-    .filter-tabs {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 30px;
-    }
-
-    .filter-btn {
-      padding: 9px 22px;
-      border-radius: 30px;
-      border: 2px solid var(--border);
-      background: var(--white);
-      color: var(--secondary);
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .filter-btn.active, .filter-btn:hover {
-      background: var(--primary);
-      color: var(--white);
-      border-color: var(--primary);
-    }
-
-    /* TARJETAS DEL CATÁLOGO */
-    .catalog-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 24px;
-    }
-
-    .service-card {
-      background: var(--white);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.05);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-
-    .service-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 26px rgba(0,0,0,0.1);
-    }
-
-    .card-banner {
-      height: 115px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3.2rem;
-      position: relative;
-    }
-
-    .bg-confeccion { background: linear-gradient(135deg, #fce7eb, #f5c6d0); }
-    .bg-arreglo { background: linear-gradient(135deg, #e0f2fe, #bae6fd); }
-
-    .badge-corner {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: var(--primary);
-      color: var(--white);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 20px;
-      text-transform: uppercase;
-    }
-
-    .badge-gold {
-      background: var(--accent);
-      color: #261802;
-    }
-
-    .card-body {
-      padding: 24px;
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .card-body h3 {
-      color: var(--secondary);
-      font-size: 1.25rem;
-      margin-bottom: 8px;
-    }
-
-    .card-body p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 18px;
-    }
-
-    .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    .price {
-      font-size: 1.45rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .price small {
-      display: block;
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    .btn-add-quote {
-      background-color: var(--primary-light);
-      color: var(--primary);
-      border: 1.5px solid var(--primary);
-      padding: 8px 15px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .btn-add-quote:hover {
-      background-color: var(--primary);
-      color: var(--white);
-    }
-
-    /* COTIZADOR INTERACTIVO MULTI-PRENDA */
-    .quote-wrapper {
-      background: var(--white);
-      border-radius: 18px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.07);
-      padding: 35px;
-      border-top: 6px solid var(--accent);
-    }
-
-    .quote-controls {
-      display: grid;
-      grid-template-columns: 2fr 1fr auto;
-      gap: 15px;
-      align-items: end;
-      margin-bottom: 25px;
-    }
-
-    .input-group label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.88rem;
-      margin-bottom: 6px;
-      color: var(--secondary);
-    }
-
-    .input-group select, .input-group input {
-      width: 100%;
-      padding: 11px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.98rem;
-      background: var(--bg);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: var(--white);
-      padding: 12px 24px;
-      border-radius: 10px;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .quote-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 20px;
-    }
-
-    .quote-table th {
-      background: var(--bg);
-      text-align: left;
-      padding: 12px;
-      font-size: 0.88rem;
-      color: var(--secondary);
-      border-bottom: 2px solid var(--border);
-    }
-
-    .quote-table td {
-      padding: 12px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.95rem;
-    }
-
-    .btn-remove {
-      background: #fee2e2;
-      color: #b91c1c;
-      border: none;
-      padding: 4px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-
-    .quote-summary-box {
-      background: var(--accent-light);
-      border: 1px solid #f5d08a;
-      border-radius: 12px;
-      padding: 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
-    /* PROCESO DE ATENCIÓN (6 PASOS) */
-    .process-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 18px;
-    }
-
-    .process-card {
-      background: var(--white);
-      padding: 22px;
-      border-radius: 12px;
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.04);
-      border-left: 4px solid var(--primary);
-    }
-
-    .step-circle {
-      min-width: 38px;
-      height: 38px;
-      background: var(--primary);
-      color: var(--white);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1rem;
-    }
-
-    .process-card h4 {
-      color: var(--secondary);
-      margin-bottom: 4px;
-    }
-
-    .process-card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    /* CONSEJOS DE CUIDADO TEXTIL */
-    .tips-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-    }
-
-    .tip-card {
-      background: var(--white);
-      padding: 24px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .tip-icon {
-      font-size: 2.2rem;
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .tip-card h4 {
-      color: var(--secondary);
-      margin-bottom: 8px;
-    }
-
-    .tip-card p {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    /* TESTIMONIOS */
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    .testimonial-card {
-      background: var(--white);
-      padding: 26px;
-      border-radius: 14px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-      border-top: 3px solid var(--primary);
-    }
-
-    .stars {
-      color: #f59e0b;
-      margin-bottom: 10px;
-      font-size: 1.1rem;
-    }
-
-    .testimonial-card p {
-      font-style: italic;
-      color: var(--text);
-      margin-bottom: 15px;
-      font-size: 0.94rem;
-    }
-
-    .client-name {
-      font-weight: 700;
-      color: var(--secondary);
-      font-size: 0.92rem;
-    }
-
-    .client-role {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    /* PREGUNTAS FRECUENTES */
-    .faq-list {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    .faq-item {
-      background: var(--white);
-      border-radius: 10px;
-      margin-bottom: 12px;
-      border: 1px solid var(--border);
-      overflow: hidden;
-    }
-
-    .faq-question {
-      width: 100%;
-      background: none;
-      border: none;
-      padding: 18px 22px;
-      text-align: left;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--secondary);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .faq-answer {
-      padding: 0 22px 18px 22px;
-      color: var(--muted);
-      font-size: 0.94rem;
-      display: none;
-    }
-
-    .faq-item.open .faq-answer {
-      display: block;
-    }
-
-    /* PIE DE PÁGINA */
-    .footer {
-      background: var(--secondary);
-      color: var(--white);
-      padding: 55px 20px 25px 20px;
-      margin-top: 50px;
-    }
-
-    .footer-grid {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 35px;
-      margin-bottom: 35px;
-    }
-
-    .footer h3 {
-      color: #fbbf24;
-      margin-bottom: 14px;
-      font-size: 1.15rem;
-    }
-
-    .footer p, .footer li {
-      color: #cbd5e1;
-      font-size: 0.92rem;
-      list-style: none;
-      margin-bottom: 8px;
-    }
-
-    .social-buttons-footer {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .btn-social-footer {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 16px;
-      border-radius: 10px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--white);
-      transition: transform 0.2s, opacity 0.2s;
-    }
-
-    .btn-social-footer:hover {
-      transform: translateX(4px);
-      opacity: 0.92;
-    }
-
-    .btn-instagram {
-      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-    }
-
-    .btn-tiktok {
-      background: #0f172a;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-    }
-
-    .footer-bottom {
-      text-align: center;
-      padding-top: 22px;
-      border-top: 1px solid rgba(255,255,255,0.12);
-      font-size: 0.85rem;
-      color: #94a3b8;
-    }
-
-    /* BOTÓN FLOTANTE DE WHATSAPP */
-    .floating-wsp {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      background: var(--whatsapp);
-      color: var(--white);
-      padding: 14px 22px;
-      border-radius: 50px;
-      font-weight: 700;
-      text-decoration: none;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: transform 0.2s;
-    }
-
-    .floating-wsp:hover {
-      transform: scale(1.05);
-    }
-
-    @media (max-width: 820px) {
-      .about-box { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 2.1rem; }
-      .quote-controls { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-      .nav-socials { border-left: none; padding-left: 0; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hilos y Puntadas | Taller de Costura y Confección</title>
+<meta name="description" content="Confección a medida y arreglos de prendas: mandiles, uniformes escolares, ropa de danza, bastas y cierres. Cotiza por WhatsApp al 938 752 142.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --espresso:#2a1a12; --cafe:#4a2e1f; --canela:#8a5a37; --latte:#c9a581;
+  --leche:#ead9c3; --crema:#f7f0e6; --blanco:#fffdf9; --oro:#d9a566;
+  --texto:#4d3b30; --suave:#7d6858; --linea:#e3d2bd;
+  --titulo:'Playfair Display',Georgia,serif;
+  --cuerpo:'Manrope',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--cuerpo);background:var(--crema);color:var(--texto);line-height:1.7;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--titulo);line-height:1.18;color:var(--espresso)}
+a{color:inherit}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+section{padding:92px 0}
+
+/* Barra y menú */
+.aviso{background:var(--cafe);color:var(--leche);text-align:center;font-size:.82rem;padding:8px 14px;font-weight:600}
+.aviso b{color:var(--oro)}
+nav{position:sticky;top:0;z-index:50;background:rgba(42,26,18,.96);backdrop-filter:blur(8px);color:var(--crema)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--titulo);font-size:1.35rem;font-weight:700;white-space:nowrap}
+.logo svg{width:34px;height:34px;color:var(--oro)}
+.menu{display:flex;gap:20px;list-style:none;align-items:center}
+.menu a{text-decoration:none;font-size:.88rem;font-weight:600;color:var(--leche);padding:6px 0;border-bottom:2px dashed transparent;white-space:nowrap}
+.menu a:hover,.menu a.activo{color:#fff;border-color:var(--oro)}
+.redes{display:flex;gap:8px}
+.redes a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(234,217,195,.35);transition:.2s}
+.redes a:hover{background:var(--oro);color:var(--espresso);transform:translateY(-2px)}
+.redes svg{width:17px;height:17px;fill:currentColor}
+.hamb{display:none;background:none;border:1px solid rgba(234,217,195,.4);color:var(--crema);border-radius:8px;padding:6px 12px;font-size:1.2rem;cursor:pointer}
+
+/* Fotos: si falta el archivo se ve el fondo con ícono */
+.foto{position:relative;overflow:hidden;background:
+  repeating-linear-gradient(45deg,rgba(255,255,255,.14) 0 2px,transparent 2px 9px),
+  linear-gradient(150deg,var(--latte),var(--canela));display:grid;place-items:center}
+.foto>svg{width:76px;height:76px;color:var(--blanco);opacity:.92}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 28px;border-radius:50px;font-weight:700;font-size:.95rem;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:.25s}
+.btn:hover{transform:translateY(-3px)}
+.btn-oro{background:var(--oro);color:var(--espresso);box-shadow:0 10px 24px rgba(217,165,102,.3)}
+.btn-borde{border-color:var(--latte);color:var(--crema)}
+.btn-borde:hover{background:var(--crema);color:var(--espresso)}
+.btn-wsp{background:#1f9d55;color:#fff}
+.btn-cafe{background:var(--cafe);color:var(--crema)}
+
+/* Portada */
+.hero{background:radial-gradient(circle at 82% 18%,#6b432c 0,transparent 48%),var(--espresso);color:var(--leche);padding:80px 0 130px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.sobre-titulo{color:var(--oro);font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+.hero h1{color:var(--blanco);font-size:clamp(2.4rem,5.4vw,4.1rem);margin:16px 0 22px}
+.hero h1 em{color:var(--oro)}
+.hero p.lead{font-size:1.1rem;max-width:540px;margin-bottom:32px}
+.botones{display:flex;gap:14px;flex-wrap:wrap}
+.hero-redes{margin-top:30px;font-size:.88rem;display:flex;flex-wrap:wrap;gap:8px 18px}
+.hero-redes a{color:var(--blanco);font-weight:700;text-underline-offset:4px}
+.marco{position:relative;padding:14px;border:2px dashed var(--latte);border-radius:240px 240px 24px 24px}
+.marco .foto{height:470px;border-radius:230px 230px 16px 16px}
+.etiqueta{position:absolute;left:-22px;bottom:42px;background:var(--crema);color:var(--cafe);padding:14px 22px 14px 34px;border-radius:6px 14px 14px 6px;box-shadow:0 14px 30px rgba(0,0,0,.35);transform:rotate(-4deg);font-weight:700;font-size:.85rem}
+.etiqueta::before{content:"";position:absolute;left:12px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--espresso)}
+.etiqueta strong{display:block;font-family:var(--titulo);font-size:1.5rem;line-height:1.1}
+
+/* Pilares */
+.pilares{margin-top:-62px;position:relative;z-index:5}
+.pilares-grid{display:grid;grid-template-columns:repeat(4,1fr);background:var(--blanco);border-radius:20px;box-shadow:0 20px 50px rgba(42,26,18,.16);padding:14px}
+.pilar{padding:20px;border-right:2px dashed var(--linea)}
+.pilar:last-child{border:0}
+.pilar svg{width:34px;height:34px;color:var(--canela);margin-bottom:8px}
+.pilar h4{font-size:1.08rem;margin-bottom:4px}
+.pilar p{font-size:.86rem;color:var(--suave);line-height:1.55}
+
+/* Cabeceras */
+.cab{text-align:center;max-width:660px;margin:0 auto 48px}
+.cab h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:8px 0 10px}
+.cab .sobre-titulo{color:var(--canela)}
+.cab p{color:var(--suave)}
+.puntada{width:110px;margin:14px auto 0;border-top:3px dashed var(--oro)}
+.oscuro{background:var(--espresso);color:var(--leche)}
+.oscuro h2,.oscuro h3,.oscuro h4{color:var(--blanco)}
+.oscuro .cab p{color:var(--latte)}
+.oscuro .cab .sobre-titulo{color:var(--oro)}
+.leche{background:var(--leche)}
+
+/* Nosotros */
+.nos{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center}
+.nos .foto{height:490px;border-radius:20px;box-shadow:18px 18px 0 var(--leche)}
+.nos h3{font-size:1.8rem;margin-bottom:16px}
+.nos p{margin-bottom:14px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px;list-style:none;margin:22px 0}
+.checks li{background:var(--blanco);border-left:4px solid var(--canela);padding:11px 14px;border-radius:8px;font-weight:700;font-size:.88rem}
+blockquote{font-family:var(--titulo);font-style:italic;font-size:1.15rem;color:var(--cafe)}
+blockquote footer{font-family:var(--cuerpo);font-style:normal;font-size:.85rem;color:var(--suave);margin-top:6px}
+
+/* Catálogo */
+.filtros{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.filtros button{padding:10px 22px;border-radius:40px;border:2px solid var(--latte);background:transparent;color:var(--cafe);font-weight:700;cursor:pointer}
+.filtros button.on{background:var(--cafe);border-color:var(--cafe);color:var(--crema)}
+.tarjetas{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.tarjeta{background:var(--blanco);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(74,46,31,.1);transition:.3s}
+.tarjeta[hidden]{display:none}
+.tarjeta:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgba(74,46,31,.2)}
+.tarjeta:hover .foto img{transform:scale(1.07)}
+.tarjeta .foto{height:210px}
+.sello{position:absolute;top:14px;left:14px;z-index:2;background:var(--espresso);color:var(--oro);font-size:.72rem;font-weight:800;padding:5px 13px;border-radius:30px;text-transform:uppercase}
+.cuerpo{padding:24px;display:flex;flex-direction:column;flex:1}
+.cuerpo h3{font-size:1.3rem;margin-bottom:8px}
+.cuerpo p{font-size:.9rem;color:var(--suave);flex:1;margin-bottom:18px}
+.pie-t{display:flex;justify-content:space-between;align-items:center;border-top:2px dashed var(--linea);padding-top:16px;gap:10px}
+.precio{font-family:var(--titulo);font-size:1.6rem;font-weight:700;color:var(--cafe);line-height:1.1}
+.precio small{display:block;font:600 .72rem var(--cuerpo);color:var(--suave)}
+.pie-t .btn{padding:9px 18px;font-size:.85rem}
+
+/* Galería */
+.galeria{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px}
+.galeria button{border:0;border-radius:16px;cursor:zoom-in;width:100%;height:100%}
+.galeria button:nth-child(1){grid-column:span 2;grid-row:span 2}
+.galeria button:nth-child(6){grid-column:span 2}
+.galeria button:hover img{transform:scale(1.07)}
+.galeria span{position:absolute;z-index:2;left:12px;bottom:12px;background:rgba(42,26,18,.85);color:var(--crema);font-size:.8rem;font-weight:700;padding:5px 12px;border-radius:30px}
+dialog{margin:auto;border:0;background:transparent;max-width:92vw;max-height:92vh;text-align:center}
+dialog::backdrop{background:rgba(20,10,5,.92)}
+dialog img{max-width:90vw;max-height:80vh;border-radius:12px;display:block;margin-bottom:12px}
+
+/* Cotizador */
+.cot{display:grid;grid-template-columns:.85fr 1.15fr;gap:26px;align-items:start}
+.panel{background:var(--blanco);color:var(--texto);border-radius:20px;padding:30px}
+.panel h3{color:var(--espresso);margin-bottom:18px;font-size:1.35rem}
+label{display:block;font-weight:700;font-size:.85rem;margin:14px 0 5px;color:var(--cafe)}
+input,select{width:100%;padding:12px 14px;border:1.5px solid var(--linea);border-radius:10px;background:var(--crema);color:var(--espresso)}
+.panel>.btn{width:100%;margin-top:20px}
+.item{display:grid;grid-template-columns:1fr auto auto auto;gap:14px;align-items:center;padding:13px 0;border-bottom:2px dashed var(--linea);font-size:.92rem}
+.cant{display:flex;align-items:center;gap:8px}
+.cant button,.quitar{width:30px;height:30px;border-radius:8px;border:1px solid var(--latte);background:var(--crema);cursor:pointer;font-weight:800;color:var(--cafe)}
+.quitar{color:#a0301f}
+.vacio{text-align:center;color:var(--suave);padding:30px 10px;border:2px dashed var(--linea);border-radius:12px}
+.total{background:var(--leche);border-radius:14px;padding:18px 22px;margin:20px 0}
+.total div{display:flex;justify-content:space-between;font-size:.9rem}
+.total div:first-child{font-size:1.1rem;font-weight:800;color:var(--espresso)}
+.total b{font-family:var(--titulo);font-size:1.5rem}
+.nota{font-size:.8rem;color:var(--suave);margin-top:10px;text-align:center}
+
+/* Proceso */
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:p;list-style:none}
+.pasos li{counter-increment:p;background:var(--blanco);border-radius:18px;padding:28px;position:relative}
+.pasos li::before{content:counter(p);display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--cafe);color:var(--oro);font-family:var(--titulo);font-size:1.3rem;outline:2px dashed var(--canela);outline-offset:4px;margin-bottom:18px}
+.pasos p{font-size:.9rem;color:var(--suave);margin-top:6px}
+
+/* Consejos y opiniones */
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.consejo{border:2px dashed var(--latte);border-radius:18px;padding:28px;text-align:center;background:var(--blanco)}
+.consejo svg{width:46px;height:46px;color:var(--canela);margin-bottom:10px}
+.consejo p{font-size:.9rem;color:var(--suave);margin-top:6px}
+.opinion{background:var(--cafe);border-radius:18px;padding:28px}
+.opinion p{font-family:var(--titulo);font-style:italic;margin-bottom:14px}
+.opinion small{color:var(--oro);font-weight:700}
+.invita{max-width:620px;margin:0 auto;text-align:center;border:2px dashed var(--latte);border-radius:20px;padding:36px}
+.invita p{margin:8px 0 22px}
+
+/* Preguntas */
+.faq{max-width:820px;margin:0 auto}
+details{background:var(--blanco);border-radius:14px;margin-bottom:12px;border:1px solid var(--linea)}
+summary{cursor:pointer;padding:19px 24px;font-weight:800;color:var(--espresso);list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--canela);font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"−"}
+details p{padding:0 24px 20px;color:var(--suave)}
+
+/* Contacto */
+.pie{background:var(--espresso);color:var(--leche);padding:80px 0 30px}
+.pie h2,.pie h3{color:var(--blanco)}
+.llamada{text-align:center;padding-bottom:56px;border-bottom:2px dashed rgba(201,165,129,.35);margin-bottom:48px}
+.llamada h2{font-size:clamp(1.8rem,4vw,2.7rem);margin-bottom:22px}
+.pie-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.pie h3{color:var(--oro);font-size:1.2rem;margin-bottom:12px}
+.pie ul{list-style:none}
+.pie li a{color:var(--blanco);font-weight:700}
+.copy{text-align:center;font-size:.8rem;color:var(--latte);margin-top:44px}
+.flotante{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:#1f9d55;color:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.flotante svg{width:32px;height:32px;fill:currentColor}
+
+.js .aparece{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.js .aparece.visto{opacity:1;transform:none}
+
+@media(max-width:1100px){
+  .hamb{display:block}
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--espresso);flex-direction:column;padding:16px;gap:12px}
+  .menu.abierto{display:flex}
+}
+@media(max-width:900px){
+  section{padding:68px 0}
+  .hero-grid,.nos,.cot{grid-template-columns:1fr}
+  .pilares-grid,.tarjetas,.pasos,.tres{grid-template-columns:1fr 1fr}
+  .pilar{border:0}
+  .galeria{grid-template-columns:1fr 1fr;grid-auto-rows:170px}
+  .pie-grid{grid-template-columns:1fr}
+  .marco{max-width:420px;width:100%;margin:0 auto}
+}
+@media(max-width:600px){
+  .tarjetas,.pasos,.tres,.checks,.pilares-grid{grid-template-columns:1fr}
+  .logo{font-size:1.1rem}
+  .nav-in .redes{display:none}
+  .marco .foto{height:380px}
+  .etiqueta{left:-6px}
+  .nos .foto{height:360px;box-shadow:10px 10px 0 var(--leche)}
+  .panel{padding:20px}
+  .item{grid-template-columns:1fr auto;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+  .js .aparece{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
 
-  <!-- BARRA SUPERIOR DE AVISOS -->
-  <div class="top-bar">
-    🧵 <span>Sábados de Arreglos Rápidos:</span> Bastas, cambios de cierre y ajustes al instante • Cotizaciones especiales para comerciantes y colegios
+<!-- Íconos -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <defs></defs>
+  <symbol id="i-carrete" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8h24M12 40h24M15 8v32M33 8v32M15 15l18 5M15 22l18 5M15 29l18 5M33 34c8 0 10 4 9 10"/></symbol>
+  <symbol id="i-mandil" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4c0 6 12 6 12 0M18 4v14l-8 5 2 21h24l2-21-8-5V4M18 30h12v7H18z"/></symbol>
+  <symbol id="i-uniforme" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 6 6 13l4 9 5-2v22h18V20l5 2 4-9-11-7-7 7zM24 13v29"/></symbol>
+  <symbol id="i-danza" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4l2 14M30 4l-2 14M20 18h8M20 18 6 42c12 4 24 4 36 0L28 18M22 24l-5 19M26 24l5 19"/></symbol>
+  <symbol id="i-regla" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 32 32 4l12 12-28 28zM11 25l5 5M18 18l4 4M25 11l5 5"/></symbol>
+  <symbol id="i-cierre" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l10 20L34 4M19 7h4M25 11h4M21 15h4M20 24h8v6h-8zM22 30h4l3 14H19z"/></symbol>
+  <symbol id="i-pantalon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h22l4 40h-11l-4-27-4 27H9zM13 10h22M10 38h10M28 38h10"/></symbol>
+</svg>
+
+<div class="aviso">✂ <b>Sábados de arreglos rápidos:</b> bastas, cierres y ajustes · Cotizaciones para comerciantes y colegios</div>
+
+<nav>
+  <div class="wrap nav-in">
+    <a href="#inicio" class="logo"><svg><use href="#i-carrete"/></svg>Hilos y Puntadas</a>
+    <ul class="menu" id="menu">
+      <li><a href="#nosotros">Sobre Nosotros</a></li>
+      <li><a href="#catalogo">Catálogo y Precios</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#cotizador">Cotizador Online</a></li>
+      <li><a href="#proceso">Cómo Trabajamos</a></li>
+      <li><a href="#faq">Preguntas</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="redes">
+      <a href="https://www.instagram.com/hilosypuntadasofc/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3zm5 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.2-3.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg></a>
+      <a href="https://www.tiktok.com/@hilos.y.puntadas4" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg></a>
+    </div>
+    <button class="hamb" id="hamb" aria-label="Abrir menú" aria-expanded="false">☰</button>
   </div>
+</nav>
 
-  <!-- NAVEGACIÓN -->
-  <nav class="navbar">
-    <div class="nav-container">
-      <a href="#" class="logo">🧵 Hilos y Puntadas</a>
-      <div class="nav-right">
-        <ul class="nav-links">
-          <li><a href="#nosotros">Sobre Nosotros</a></li>
-          <li><a href="#catalogo">Catálogo y Precios</a></li>
-          <li><a href="#cotizador">Cotizador Online</a></li>
-          <li><a href="#proceso">Cómo Trabajamos</a></li>
-          <li><a href="#faq">Preguntas</a></li>
-          <li><a href="#contacto">Contacto</a></li>
-        </ul>
-        <div class="nav-socials" title="Síguenos en redes sociales">
-          <a href="https://www.instagram.com/hilosypuntadasofc/" target="_blank" rel="noopener noreferrer" class="nav-social-icon ig" aria-label="Instagram @hilosypuntadasofc" title="Instagram: @hilosypuntadasofc">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-          </a>
-          <a href="https://www.tiktok.com/@hilos.y.puntadas4" target="_blank" rel="noopener noreferrer" class="nav-social-icon tt" aria-label="TikTok @hilos.y.puntadas4" title="TikTok: @hilos.y.puntadas4">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-          </a>
-        </div>
+<header class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="sobre-titulo">Taller de costura · Sra. Rosa Quispe Huamán</span>
+      <h1>Cada puntada, <em>hecha a tu medida</em></h1>
+      <p class="lead">Confección de mandiles, uniformes escolares y trajes de danza, además de arreglos de prendas con maquinaria industrial y entrega puntual.</p>
+      <div class="botones">
+        <a class="btn btn-oro" href="#cotizador">Calcular mi presupuesto</a>
+        <a class="btn btn-borde" target="_blank" rel="noopener" href="https://wa.me/51938752142?text=Hola%20Sra.%20Rosa,%20visité%20su%20página%20web%20y%20quisiera%20hacer%20una%20consulta">Consultar por WhatsApp</a>
+      </div>
+      <div class="hero-redes">
+        <span>Mira nuestros trabajos:</span>
+        <a href="https://www.instagram.com/hilosypuntadasofc/" target="_blank" rel="noopener">Instagram @hilosypuntadasofc</a>
+        <a href="https://www.tiktok.com/@hilos.y.puntadas4" target="_blank" rel="noopener">TikTok @hilos.y.puntadas4</a>
       </div>
     </div>
-  </nav>
-
-  <!-- PORTADA HERO -->
-  <header class="hero">
-    <div class="hero-content">
-      <div class="hero-pill">Taller de Costura y Confección • Sra. Rosa Quispe Huamán</div>
-      <h1>Puntadas precisas, <span>acabados duraderos</span> y entrega puntual</h1>
-      <p>Especialistas en confección a medida de mandiles para comerciantes, uniformes escolares, ropa de danza y arreglos de prendas con maquinaria industrial.</p>
-      <div class="hero-buttons">
-        <a href="https://wa.me/51938752142?text=Hola%20Sra.%20Rosa,%20visité%20su%20página%20web%20y%20quisiera%20hacer%20una%20consulta" target="_blank" class="btn btn-whatsapp">
-          📲 Consultar por WhatsApp
-        </a>
-        <a href="#cotizador" class="btn btn-outline">
-          🧮 Calcular Presupuesto
-        </a>
-      </div>
-      <div class="hero-socials">
-        <span>Mira nuestros trabajos en:</span>
-        <a href="https://www.instagram.com/hilosypuntadasofc/" target="_blank" rel="noopener noreferrer" class="hero-social-pill">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-          @hilosypuntadasofc
-        </a>
-        <a href="https://www.tiktok.com/@hilos.y.puntadas4" target="_blank" rel="noopener noreferrer" class="hero-social-pill">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-          @hilos.y.puntadas4
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <!-- PILARES DEL TALLER -->
-  <div class="trust-strip">
-    <div class="trust-grid">
-      <div class="trust-item">
-        <h4>🪡 Máquinas Industriales</h4>
-        <p>Costuras firmes y acabados profesionales preparados para el uso diario.</p>
-      </div>
-      <div class="trust-item">
-        <h4>📋 Pedidos Organizados</h4>
-        <p>Ficha individual de registro con fecha y hora exacta de entrega.</p>
-      </div>
-      <div class="trust-item">
-        <h4>💰 Precios Claros</h4>
-        <p>Tarifario transparente y cotizaciones escritas para pedidos por cantidad.</p>
-      </div>
-      <div class="trust-item">
-        <h4>🤝 Trato Directo</h4>
-        <p>Atención personalizada y asesoría en telas y medidas por la Sra. Rosa.</p>
-      </div>
+    <div class="marco">
+      <div class="foto" data-foto="portada" data-alt="Trabajo de costura del taller"><svg><use href="#i-carrete"/></svg></div>
+      <div class="etiqueta">Arreglos desde<strong>S/ 8.00</strong></div>
     </div>
   </div>
+</header>
 
-  <!-- SECCIÓN SOBRE NOSOTROS -->
-  <section id="nosotros" class="container">
-    <div class="section-header">
-      <span>Conócenos</span>
-      <h2>Sobre Nosotros</h2>
-      <p>Compromiso, experiencia y dedicación en cada prenda que pasa por nuestras manos.</p>
+<div class="pilares">
+  <div class="wrap">
+    <div class="pilares-grid">
+      <div class="pilar"><svg><use href="#i-carrete"/></svg><h4>Máquinas industriales</h4><p>Costuras firmes y acabados preparados para el uso diario.</p></div>
+      <div class="pilar"><svg><use href="#i-uniforme"/></svg><h4>Pedidos organizados</h4><p>Ficha individual con fecha y hora de entrega.</p></div>
+      <div class="pilar"><svg><use href="#i-regla"/></svg><h4>Precios claros</h4><p>Tarifario visible y cotizaciones escritas por cantidad.</p></div>
+      <div class="pilar"><svg><use href="#i-mandil"/></svg><h4>Trato directo</h4><p>La Sra. Rosa te asesora en telas y medidas.</p></div>
     </div>
+  </div>
+</div>
 
-    <div class="about-box">
-      <div class="about-text">
-        <h3>Tradición textil al servicio de nuestra comunidad</h3>
-        <p>El <strong>Taller de Costura “Hilos y Puntadas”</strong>, dirigido por la <strong>Sra. Rosa Quispe Huamán</strong>, nació con el propósito de brindar soluciones de confección y arreglo de prendas con calidad garantizada y precios accesibles para vecinos, familias y comerciantes.</p>
-        <p>Contamos con <strong>máquinas de coser industriales</strong> que nos permiten trabajar desde arreglos delicados hasta pedidos exigentes como mandiles de trabajo pesado, uniformes escolares completos y trajes típicos de danza.</p>
-        <p>Hoy damos un paso adelante incorporando herramientas digitales para que nuestros clientes puedan consultar nuestros precios fácilmente, recibir sus cotizaciones al instante y tener la seguridad de que su prenda estará lista en la fecha acordada.</p>
-
-        <div class="about-highlights">
-          <div class="highlight-badge">✔ Acabados a máquina industrial</div>
-          <div class="highlight-badge">✔ Cumplimiento en fechas de entrega</div>
-          <div class="highlight-badge">✔ Atención a particulares y colegios</div>
-          <div class="highlight-badge">✔ Pedidos por unidad o al por mayor</div>
-        </div>
-      </div>
-
-      <div class="about-visual">
-        <span class="about-icon-big">🪡</span>
-        <h4>Sra. Rosa Quispe Huamán</h4>
-        <p>Fundadora y Maestra Costurera</p>
-        <hr style="border: 0; border-top: 1px solid #e5b3bd; margin: 16px 0;">
-        <p style="font-style: italic; font-size: 0.88rem;">“Cada prenda tiene un valor especial para quien la usa; por eso cuidamos cada detalle como si fuera para nuestra propia familia.”</p>
-      </div>
+<section id="nosotros">
+  <div class="wrap nos aparece">
+    <div class="foto" data-foto="rosa" data-alt="Sra. Rosa Quispe Huamán en su taller"><svg><use href="#i-carrete"/></svg></div>
+    <div>
+      <span class="sobre-titulo" style="color:var(--canela)">Sobre nosotros</span>
+      <h3>Tradición textil al servicio de nuestra comunidad</h3>
+      <p>El <strong>Taller de Costura “Hilos y Puntadas”</strong>, dirigido por la <strong>Sra. Rosa Quispe Huamán</strong>, nació para ofrecer confección y arreglo de prendas con calidad y precios accesibles a vecinos, familias y comerciantes.</p>
+      <p>Con máquinas de coser industriales trabajamos desde arreglos delicados hasta mandiles de trabajo pesado, uniformes escolares y trajes típicos de danza.</p>
+      <ul class="checks">
+        <li>Acabados a máquina industrial</li>
+        <li>Cumplimiento en las entregas</li>
+        <li>Particulares y colegios</li>
+        <li>Por unidad o al por mayor</li>
+      </ul>
+      <blockquote>“Cada prenda tiene un valor especial para quien la usa; por eso cuidamos cada detalle como si fuera para nuestra propia familia.”<footer>Sra. Rosa, fundadora y maestra costurera</footer></blockquote>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- CATÁLOGO INTERACTIVO -->
-  <section id="catalogo" class="container">
-    <div class="section-header">
-      <span>Tarifario Oficial</span>
-      <h2>Catálogo de Servicios y Precios</h2>
-      <p>Selecciona una categoría para explorar nuestros servicios o agrégalos directamente al cotizador.</p>
+<section id="catalogo" class="leche">
+  <div class="wrap">
+    <div class="cab"><span class="sobre-titulo">Tarifario oficial</span><h2>Catálogo y precios</h2><p>Elige un servicio y agrégalo a tu cotización.</p><div class="puntada"></div></div>
+    <div class="filtros">
+      <button class="on" data-f="todos">Todos (6)</button>
+      <button data-f="confeccion">Confección a medida (3)</button>
+      <button data-f="arreglos">Arreglos rápidos (3)</button>
     </div>
+    <div class="tarjetas" id="tarjetas"></div>
+  </div>
+</section>
 
-    <div class="filter-tabs">
-      <button class="filter-btn active" onclick="filtrarCatalogo('todos', this)">Todos los servicios (6)</button>
-      <button class="filter-btn" onclick="filtrarCatalogo('confeccion', this)">Confección a medida (3)</button>
-      <button class="filter-btn" onclick="filtrarCatalogo('arreglos', this)">Arreglos rápidos (3)</button>
+<section id="galeria">
+  <div class="wrap">
+    <div class="cab"><span class="sobre-titulo">Nuestro trabajo</span><h2>Galería del taller</h2><p>Toca una imagen para verla en grande.</p><div class="puntada"></div></div>
+    <div class="galeria aparece">
+      <button class="foto" data-foto="trabajo1" data-alt="Mandiles"><svg><use href="#i-mandil"/></svg><span>Mandiles</span></button>
+      <button class="foto" data-foto="trabajo2" data-alt="Uniformes"><svg><use href="#i-uniforme"/></svg><span>Uniformes</span></button>
+      <button class="foto" data-foto="trabajo3" data-alt="Trajes de danza"><svg><use href="#i-danza"/></svg><span>Danza</span></button>
+      <button class="foto" data-foto="trabajo4" data-alt="Bastas"><svg><use href="#i-pantalon"/></svg><span>Bastas</span></button>
+      <button class="foto" data-foto="trabajo5" data-alt="Cambio de cierres"><svg><use href="#i-cierre"/></svg><span>Cierres</span></button>
+      <button class="foto" data-foto="trabajo6" data-alt="El taller"><svg><use href="#i-carrete"/></svg><span>Nuestro taller</span></button>
     </div>
+  </div>
+  <dialog id="visor"><img alt=""><button class="btn btn-oro">Cerrar</button></dialog>
+</section>
 
-    <div class="catalog-grid">
-      <!-- 1. Mandiles -->
-      <div class="service-card" data-category="confeccion">
-        <div class="card-banner bg-confeccion">
-          👩‍🍳
-          <span class="badge-corner badge-gold">⭐ Más Solicitado</span>
+<section id="cotizador" class="oscuro">
+  <div class="wrap">
+    <div class="cab"><span class="sobre-titulo">Presupuesto al instante</span><h2>Arma tu cotización</h2><p>Combina servicios, mira tu total y adelanto, y envíalo todo por WhatsApp.</p><div class="puntada"></div></div>
+    <div class="cot">
+      <form class="panel" id="form">
+        <h3>1. Elige tu servicio</h3>
+        <label for="servicio">Servicio</label><select id="servicio"></select>
+        <label for="cantidad">Cantidad de prendas</label><input id="cantidad" type="number" min="1" max="100" value="1">
+        <button class="btn btn-cafe">Añadir a la lista</button>
+      </form>
+      <div class="panel">
+        <h3>2. Revisa y envía</h3>
+        <div id="lista" aria-live="polite"></div>
+        <label for="nombre">Tu nombre (opcional)</label><input id="nombre" autocomplete="name">
+        <label for="fecha">¿Para qué fecha lo necesitas? (opcional)</label><input id="fecha" type="date">
+        <div class="total">
+          <div><span>Total estimado</span><b id="total">S/ 0.00</b></div>
+          <div><span>Adelanto (50%)</span><span id="adelanto">S/ 0.00</span></div>
+          <div><span>Saldo al entregar</span><span id="saldo">S/ 0.00</span></div>
         </div>
-        <div class="card-body">
-          <div>
-            <h3>Mandil (Confección)</h3>
-            <p>Mandiles resistentes y cómodos para comerciantes de mercado, bodegas, cocinas y emprendedores. Con bolsillos amplios y costuras reforzadas.</p>
-          </div>
-          <div class="card-footer">
-            <div class="price"><small>Precio unitario</small>S/ 35.00</div>
-            <button class="btn-add-quote" onclick="agregarAlCotizador('Mandil (confección)', 35)">+ Cotizar</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. Uniformes -->
-      <div class="service-card" data-category="confeccion">
-        <div class="card-banner bg-confeccion">
-          🎒
-          <span class="badge-corner">Especialidad</span>
-        </div>
-        <div class="card-body">
-          <div>
-            <h3>Uniforme Escolar (Confección)</h3>
-            <p>Confección a la medida exacta de niños y jóvenes: faldas, pantalones, camisas y buzos escolares duraderos para todo el año lectivo.</p>
-          </div>
-          <div class="card-footer">
-            <div class="price"><small>Precio base</small>S/ 70.00</div>
-            <button class="btn-add-quote" onclick="agregarAlCotizador('Uniforme escolar (confección)', 70)">+ Cotizar</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. Danza y Disfraces -->
-      <div class="service-card" data-category="confeccion">
-        <div class="card-banner bg-confeccion">
-          💃
-          <span class="badge-corner">A pedido</span>
-        </div>
-        <div class="card-body">
-          <div>
-            <h3>Ropa de Danza o Disfraz</h3>
-            <p>Diseño y confección de trajes típicos, vestuarios folklóricos para presentaciones escolares, grupos de danza y eventos culturales.</p>
-          </div>
-          <div class="card-footer">
-            <div class="price"><small>Desde</small>S/ 90.00</div>
-            <button class="btn-add-quote" onclick="agregarAlCotizador('Ropa de danza o disfraz', 90)">+ Cotizar</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. Ajuste de prenda -->
-      <div class="service-card" data-category="arreglos">
-        <div class="card-banner bg-arreglo">
-          📐
-        </div>
-        <div class="card-body">
-          <div>
-            <h3>Ajuste de Prenda (Talla)</h3>
-            <p>Entallado de cintura, reducción de costados, ajuste de hombros o mangas para que tus prendas favoritas te queden perfectas.</p>
-          </div>
-          <div class="card-footer">
-            <div class="price"><small>Precio ref.</small>S/ 15.00</div>
-            <button class="btn-add-quote" onclick="agregarAlCotizador('Ajuste de prenda (talla)', 15)">+ Cotizar</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5. Cambio de cierre -->
-      <div class="service-card" data-category="arreglos">
-        <div class="card-banner bg-arreglo">
-          🧥
-        </div>
-        <div class="card-body">
-          <div>
-            <h3>Cambio de Cierre</h3>
-            <p>Reemplazo rápido y prolijo de cierres malogrados en pantalones jeans, faldas, casacas, buzos y mochilas escolares.</p>
-          </div>
-          <div class="card-footer">
-            <div class="price"><small>Precio ref.</small>S/ 12.00</div>
-            <button class="btn-add-quote" onclick="agregarAlCotizador('Cambio de cierre', 12)">+ Cotizar</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 6. Basta -->
-      <div class="service-card" data-category="arreglos">
-        <div class="card-banner bg-arreglo">
-          👖
-          <span class="badge-corner">Rápido</span>
-        </div>
-        <div class="card-body">
-          <div>
-            <h3>Basta de Pantalón o Falda</h3>
-            <p>Acabado limpio en el largo de tus prendas con máquina recta o puntada invisible. ¡Atención rápida los sábados!</p>
-          </div>
-          <div class="card-footer">
-            <div class="price"><small>Precio ref.</small>S/ 8.00</div>
-            <button class="btn-add-quote" onclick="agregarAlCotizador('Basta de pantalón o falda', 8)">+ Cotizar</button>
-          </div>
-        </div>
+        <a class="btn btn-wsp" style="width:100%" id="enviar" target="_blank" rel="noopener" href="https://wa.me/51938752142">Enviar cotización por WhatsApp</a>
+        <p class="nota">Precios referenciales. La cotización confirmada vale 7 días.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- COTIZADOR INTERACTIVO MULTI-PRENDA -->
-  <section id="cotizador" class="container">
-    <div class="section-header">
-      <span>Presupuesto al Instante</span>
-      <h2>Arma tu Cotización Online</h2>
-      <p>Combina varios servicios, calcula el total y el adelanto del 50%, y envíalo armado por WhatsApp.</p>
+<section id="proceso">
+  <div class="wrap">
+    <div class="cab"><span class="sobre-titulo">Atención ordenada</span><h2>Cómo trabajamos</h2><p>Cada pedido queda registrado para entregar a tiempo y sin confusiones.</p><div class="puntada"></div></div>
+    <ol class="pasos aparece">
+      <li><h4>Recepción y medidas</h4><p>Revisamos tu prenda o tomamos tus medidas según el modelo.</p></li>
+      <li><h4>Tarifa o cotización</h4><p>Te indicamos el costo según la lista oficial.</p></li>
+      <li><h4>Ficha de pedido</h4><p>Anotamos datos, detalles, fecha de entrega y el 50% de adelanto.</p></li>
+      <li><h4>Agenda</h4><p>Programamos tu entrega para cumplir puntualmente.</p></li>
+      <li><h4>Aviso por WhatsApp</h4><p>Apenas terminamos, te escribimos para que pases a recoger.</p></li>
+      <li><h4>Entrega verificada</h4><p>Revisas el acabado y cancelas el saldo.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="consejos" class="leche">
+  <div class="wrap">
+    <div class="cab"><span class="sobre-titulo">Tips del taller</span><h2>Cuida tus prendas</h2><div class="puntada"></div></div>
+    <div class="tres aparece">
+      <div class="consejo"><svg><use href="#i-uniforme"/></svg><h4>Tráelas limpias</h4><p>Prendas limpias y secas permiten un trazo y costura más precisos.</p></div>
+      <div class="consejo"><svg><use href="#i-pantalon"/></svg><h4>Calzado para bastas</h4><p>Ven con los zapatos o zapatillas que usarás con ese pantalón.</p></div>
+      <div class="consejo"><svg><use href="#i-danza"/></svg><h4>Pide con anticipación</h4><p>Para uniformes y danza, así aseguramos telas y entrega a tiempo.</p></div>
     </div>
+  </div>
+</section>
 
-    <div class="quote-wrapper">
-      <div class="quote-controls">
-        <div class="input-group">
-          <label for="selectServicio">Selecciona el servicio:</label>
-          <select id="selectServicio">
-            <option value="Mandil (confección)|35">Mandil (confección) — S/ 35.00</option>
-            <option value="Uniforme escolar (confección)|70">Uniforme escolar (confección) — S/ 70.00</option>
-            <option value="Ropa de danza o disfraz|90">Ropa de danza o disfraz — S/ 90.00</option>
-            <option value="Ajuste de prenda (talla)|15">Ajuste de prenda (talla) — S/ 15.00</option>
-            <option value="Cambio de cierre|12">Cambio de cierre — S/ 12.00</option>
-            <option value="Basta de pantalón o falda|8">Basta de pantalón o falda — S/ 8.00</option>
-          </select>
-        </div>
-        <div class="input-group">
-          <label for="inputCantidad">Cantidad de prendas:</label>
-          <input type="number" id="inputCantidad" value="1" min="1" max="100">
-        </div>
-        <button class="btn btn-primary" onclick="agregarDesdeFormulario()">+ Añadir a la lista</button>
-      </div>
+<section id="opiniones" class="oscuro">
+  <div class="wrap">
+    <div class="cab"><span class="sobre-titulo">Opiniones</span><h2>La voz de nuestros clientes</h2><div class="puntada"></div></div>
+    <div id="testimonios"></div>
+  </div>
+</section>
 
-      <div style="overflow-x: auto;">
-        <table class="quote-table">
-          <thead>
-            <tr>
-              <th>Servicio</th>
-              <th>Cant.</th>
-              <th>Precio Unit.</th>
-              <th>Subtotal</th>
-              <th>Quitar</th>
-            </tr>
-          </thead>
-          <tbody id="tablaCotizacionBody">
-            <!-- Dinámico -->
-          </tbody>
-        </table>
-      </div>
+<section id="faq">
+  <div class="wrap faq">
+    <div class="cab"><span class="sobre-titulo">Resolvemos tus dudas</span><h2>Preguntas frecuentes</h2><div class="puntada"></div></div>
+    <details><summary>¿Cómo se paga una confección a medida?</summary><p>Se pide un 50% de adelanto al llenar la ficha de pedido y el 50% restante al momento de la entrega.</p></details>
+    <details><summary>¿Qué días atienden arreglos rápidos?</summary><p>Atendemos de lunes a sábado. Los sábados damos prioridad a bastas, cierres y ajustes menores; de lunes a viernes trabajamos arreglos y confecciones.</p></details>
+    <details><summary>¿Hacen pedidos por cantidad?</summary><p>Sí: mandiles para comerciantes y uniformes o trajes de danza para grupos escolares, con cotización escrita válida por 7 días.</p></details>
+  </div>
+</section>
 
-      <div class="quote-summary-box">
-        <div>
-          <div style="font-size: 0.95rem; color: var(--secondary);">Total Estimado: <strong id="totalGeneral" style="font-size: 1.55rem; color: var(--primary);">S/ 0.00</strong></div>
-          <div style="font-size: 0.85rem; color: var(--muted);" id="detalleAdelanto">Adelanto sugerido (50%): S/ 0.00 | Saldo al entregar: S/ 0.00</div>
-        </div>
-        <a id="enlaceWhatsappCotizacion" href="#" target="_blank" class="btn btn-whatsapp">
-          📲 Enviar Cotización por WhatsApp
-        </a>
-      </div>
+<footer class="pie" id="contacto">
+  <div class="wrap">
+    <div class="llamada">
+      <h2>¿Tienes una prenda en mente?</h2>
+      <a class="btn btn-oro" target="_blank" rel="noopener" href="https://wa.me/51938752142?text=Hola%20Sra.%20Rosa,%20quisiera%20más%20información%20sobre%20sus%20servicios">Escríbenos al 938 752 142</a>
     </div>
-  </section>
-
-  <!-- CÓMO TRABAJAMOS (6 PASOS) -->
-  <section id="proceso" class="container">
-    <div class="section-header">
-      <span>Atención Ordenada</span>
-      <h2>Nuestro Proceso de Atención en 6 Pasos</h2>
-      <p>Cada pedido queda registrado digitalmente para garantizar puntualidad y cero confusiones.</p>
+    <div class="pie-grid">
+      <div><h3>Hilos y Puntadas</h3><p>Propietaria: Sra. Rosa Quispe Huamán. Confección y arreglos de ropa con maquinaria industrial, puntualidad y trato amable.</p></div>
+      <div><h3>Horarios</h3><ul><li>Lunes a viernes: confecciones y arreglos</li><li>Sábados: arreglos rápidos</li><li>Domingos: cerrado</li></ul></div>
+      <div><h3>Síguenos</h3><ul>
+        <li><a href="https://www.instagram.com/hilosypuntadasofc/" target="_blank" rel="noopener">Instagram: @hilosypuntadasofc</a></li>
+        <li><a href="https://www.tiktok.com/@hilos.y.puntadas4" target="_blank" rel="noopener">TikTok: @hilos.y.puntadas4</a></li>
+        <li><a href="https://wa.me/51938752142" target="_blank" rel="noopener">WhatsApp: 938 752 142</a></li>
+      </ul></div>
     </div>
+    <p class="copy">© 2026 Taller de Costura “Hilos y Puntadas” · Todos los derechos reservados.</p>
+  </div>
+</footer>
 
-    <div class="process-grid">
-      <div class="process-card">
-        <div class="step-circle">1</div>
-        <div>
-          <h4>Recepción y Medidas</h4>
-          <p>Revisamos tu prenda o tomamos tus medidas exactas según el modelo deseado.</p>
-        </div>
-      </div>
-      <div class="process-card">
-        <div class="step-circle">2</div>
-        <div>
-          <h4>Tarifa o Cotización</h4>
-          <p>Te indicamos el costo según lista oficial (cotizaciones válidas por 7 días).</p>
-        </div>
-      </div>
-      <div class="process-card">
-        <div class="step-circle">3</div>
-        <div>
-          <h4>Ficha de Pedido</h4>
-          <p>Anotamos tus datos, detalles de costura, fecha de entrega y el 50% de adelanto.</p>
-        </div>
-      </div>
-      <div class="process-card">
-        <div class="step-circle">4</div>
-        <div>
-          <h4>Programación en Agenda</h4>
-          <p>Agendamos tu entrega en nuestro sistema para cumplir puntualmente.</p>
-        </div>
-      </div>
-      <div class="process-card">
-        <div class="step-circle">5</div>
-        <div>
-          <h4>Aviso por WhatsApp</h4>
-          <p>Apenas terminamos tu prenda, te escribimos por WhatsApp para que pases a recogerla.</p>
-        </div>
-      </div>
-      <div class="process-card">
-        <div class="step-circle">6</div>
-        <div>
-          <h4>Entrega Verificada</h4>
-          <p>Revisas el acabado de tu prenda y cancelas el saldo restante.</p>
-        </div>
-      </div>
+<a class="flotante" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" href="https://wa.me/51938752142?text=Hola%20Sra.%20Rosa,%20quisiera%20hacer%20una%20consulta%20de%20costura"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20z"/><path d="M8.8 7.3c-.9.5-1.2 1.600-1 2.600.600 3 4 6.400 7 6.900 1.100.200 2.200-.300 2.500-1.300l.1-.7-2.600-1.200-1 1.200c-1.800-.700-3.200-2.100-4-3.800l1-1.100-1.100-2.700z"/></svg></a>
+
+<script>
+document.documentElement.classList.add('js');
+
+/* ============ EDITA AQUÍ ============ */
+const SERVICIOS = [
+  {n:'Mandil (confección)', p:35, c:'confeccion', i:'mandil', f:'mandiles', e:'Precio unitario', s:'Más solicitado', d:'Resistentes y cómodos para mercado, bodega, cocina y emprendedores. Bolsillos amplios y costuras reforzadas.'},
+  {n:'Uniforme escolar (confección)', p:70, c:'confeccion', i:'uniforme', f:'uniformes', e:'Precio base', s:'Especialidad', d:'A la medida de niños y jóvenes: faldas, pantalones, camisas y buzos duraderos.'},
+  {n:'Ropa de danza o disfraz', p:90, c:'confeccion', i:'danza', f:'danza', e:'Desde', s:'A pedido', d:'Trajes típicos y vestuarios folklóricos para presentaciones y eventos culturales.'},
+  {n:'Ajuste de prenda (talla)', p:15, c:'arreglos', i:'regla', f:'ajustes', e:'Precio referencial', d:'Entallado de cintura, costados, hombros o mangas para que te quede perfecta.'},
+  {n:'Cambio de cierre', p:12, c:'arreglos', i:'cierre', f:'cierres', e:'Precio referencial', d:'Reemplazo prolijo en jeans, faldas, casacas, buzos y mochilas.'},
+  {n:'Basta de pantalón o falda', p:8, c:'arreglos', i:'pantalon', f:'bastas', e:'Precio referencial', s:'Rápido', d:'Acabado limpio con máquina recta o puntada invisible.'}
+];
+
+/* Solo opiniones reales de tus clientes, con su permiso. Ejemplo:
+   {texto:'Lo que dijo tu cliente', nombre:'Su nombre', detalle:'Comerciante'}, */
+const OPINIONES = [
+  {texto:'Mandé a confeccionar mandiles para mi puesto en el mercado y quedaron súper resistentes y con bolsillos muy cómodos. Cumplió exactamente en la fecha acordada.', nombre:'Sra. Carmen López', detalle:'Comerciante vecina'},
+  {texto:'Siempre traigo los uniformes de mis hijos para ajustes y bastas. La Sra. Rosa trabaja muy prolijo y sus precios son justos y claros.', nombre:'Sr. Jorge Mendoza', detalle:'Padre de familia'},
+  {texto:'Nos confeccionó los trajes típicos para la presentación escolar de danza. Todos los acabados quedaron impecables.', nombre:'Prof. Elena Torres', detalle:'Grupo de danza escolar'}
+];
+/* ==================================== */
+
+const $ = s => document.querySelector(s);
+const soles = n => 'S/ ' + n.toFixed(2);
+
+/* Catálogo */
+$('#tarjetas').innerHTML = SERVICIOS.map((s,i) => `
+  <article class="tarjeta" data-c="${s.c}">
+    <div class="foto" data-foto="${s.f}" data-alt="${s.n}">${s.s ? `<span class="sello">${s.s}</span>` : ''}<svg><use href="#i-${s.i}"/></svg></div>
+    <div class="cuerpo"><h3>${s.n}</h3><p>${s.d}</p>
+      <div class="pie-t"><div class="precio"><small>${s.e}</small>${soles(s.p)}</div>
+      <button class="btn btn-cafe" data-add="${i}">Cotizar</button></div>
     </div>
-  </section>
+  </article>`).join('');
+$('#servicio').innerHTML = SERVICIOS.map((s,i) => `<option value="${i}">${s.n} — ${soles(s.p)}</option>`).join('');
 
-  <!-- CONSEJOS DE CUIDADO DE PRENDAS -->
-  <section class="container">
-    <div class="section-header">
-      <span>Tips del Taller</span>
-      <h2>Recomendaciones para tus Prendas</h2>
-    </div>
+document.querySelectorAll('.filtros button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.filtros button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('.tarjeta').forEach(t => t.hidden = b.dataset.f !== 'todos' && t.dataset.c !== b.dataset.f);
+});
 
-    <div class="tips-grid">
-      <div class="tip-card">
-        <span class="tip-icon">🧼</span>
-        <h4>Antes de Traer a Arreglar</h4>
-        <p>Trae las prendas limpias y secas para lograr un trazo y costura más precisos en bastas y entalles.</p>
-      </div>
-      <div class="tip-card">
-        <span class="tip-icon">👟</span>
-        <h4>Calzado para Bastas</h4>
-        <p>Si deseas basta de pantalón, ven con los zapatos o zapatillas que usarás habitualmente con esa prenda.</p>
-      </div>
-      <div class="tip-card">
-        <span class="tip-icon">📅</span>
-        <h4>Pedidos Escolares y Danza</h4>
-        <p>Separa tus confecciones a medida con anticipación para asegurar disponibilidad de telas y entrega a tiempo.</p>
-      </div>
-    </div>
-  </section>
+/* Fotos: busca img/nombre.jpg (o jpeg, png, webp) */
+document.querySelectorAll('[data-foto]').forEach(caja => {
+  const tipos = ['jpg','jpeg','png','webp','JPG'];
+  const img = new Image();
+  let k = 0;
+  img.alt = caja.dataset.alt;
+  img.onload = () => caja.insertBefore(img, caja.querySelector('span'));
+  img.onerror = () => { if (++k < tipos.length) img.src = `img/${caja.dataset.foto}.${tipos[k]}`; };
+  img.src = `img/${caja.dataset.foto}.${tipos[0]}`;
+});
 
-  <!-- TESTIMONIOS -->
-  <section class="container">
-    <div class="section-header">
-      <span>Opiniones Reales</span>
-      <h2>Lo que Dicen Nuestros Clientes</h2>
-    </div>
+/* Visor de galería */
+const visor = $('#visor');
+document.querySelectorAll('.galeria button').forEach(b => b.onclick = () => {
+  const img = b.querySelector('img');
+  if (!img) return;
+  visor.querySelector('img').src = img.src;
+  visor.querySelector('img').alt = img.alt;
+  visor.showModal();
+});
+visor.onclick = e => { if (e.target.tagName !== 'IMG') visor.close(); };
 
-    <div class="testimonials-grid">
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p>"Mandé a confeccionar mandiles para mi puesto en el mercado y quedaron súper resistentes y con bolsillos muy cómodos. Cumplió exactamente en la fecha acordada."</p>
-        <div class="client-name">Sra. Carmen López</div>
-        <div class="client-role">Comerciante vecina</div>
-      </div>
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p>"Siempre traigo los uniformes de mis hijos para ajustes y bastas. La Sra. Rosa trabaja muy prolijo y sus precios son justos y claros."</p>
-        <div class="client-name">Sr. Jorge Mendoza</div>
-        <div class="client-role">Padre de familia</div>
-      </div>
-      <div class="testimonial-card">
-        <div class="stars">★★★★★</div>
-        <p>"Nos confeccionó los trajes típicos para la presentación escolar de danza. Todos los acabados quedaron impecables."</p>
-        <div class="client-name">Prof. Elena Torres</div>
-        <div class="client-role">Grupo de danza escolar</div>
-      </div>
-    </div>
-  </section>
+/* Cotizador */
+const pedido = new Map();
+function pintar(){
+  let total = 0;
+  const lineas = [];
+  $('#lista').innerHTML = [...pedido].map(([i,c]) => {
+    const s = SERVICIOS[i], sub = s.p * c;
+    total += sub;
+    lineas.push(`- ${c} x ${s.n} (${soles(sub)})`);
+    return `<div class="item"><span><b>${s.n}</b></span>
+      <span class="cant"><button type="button" data-menos="${i}" aria-label="Quitar uno">−</button>${c}<button type="button" data-mas="${i}" aria-label="Agregar uno">+</button></span>
+      <b>${soles(sub)}</b><button type="button" class="quitar" data-quitar="${i}" aria-label="Eliminar">✕</button></div>`;
+  }).join('') || '<p class="vacio">Tu lista está vacía. Agrega un servicio para empezar.</p>';
 
-  <!-- PREGUNTAS FRECUENTES -->
-  <section id="faq" class="container">
-    <div class="section-header">
-      <span>Resolvemos tus Dudas</span>
-      <h2>Preguntas Frecuentes</h2>
-    </div>
+  $('#total').textContent = soles(total);
+  $('#adelanto').textContent = soles(total/2);
+  $('#saldo').textContent = soles(total/2);
 
-    <div class="faq-list">
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          ¿Cómo funciona el pago para confecciones a medida? <span>+</span>
-        </button>
-        <div class="faq-answer">
-          Para confeccionar mandiles, uniformes escolares o ropa de danza se solicita un <strong>50% de adelanto</strong> al llenar la ficha de pedido y el <strong>50% restante</strong> al momento de la entrega.
-        </div>
-      </div>
+  let msg = 'Hola Sra. Rosa, quisiera solicitar una cotización de costura.';
+  if (lineas.length) msg += `\n\n${lineas.join('\n')}\n\nTotal referencial: ${soles(total)}`;
+  const nombre = $('#nombre').value.trim(), fecha = $('#fecha').value;
+  if (nombre) msg += `\nMi nombre: ${nombre}`;
+  if (fecha) msg += `\nLo necesito para: ${fecha.split('-').reverse().join('/')}`;
+  $('#enviar').href = 'https://wa.me/51938752142?text=' + encodeURIComponent(msg);
+}
+function sumar(i, n){
+  const c = Math.min(100, (pedido.get(i) || 0) + n);
+  c > 0 ? pedido.set(i, c) : pedido.delete(i);
+  pintar();
+}
+$('#form').onsubmit = e => {
+  e.preventDefault();
+  sumar(+$('#servicio').value, Math.max(1, parseInt($('#cantidad').value) || 1));
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const d = b.dataset;
+  if (d.add !== undefined) { sumar(+d.add, 1); $('#cotizador').scrollIntoView(); }
+  if (d.mas !== undefined) sumar(+d.mas, 1);
+  if (d.menos !== undefined) sumar(+d.menos, -1);
+  if (d.quitar !== undefined) { pedido.delete(+d.quitar); pintar(); }
+});
+$('#nombre').oninput = $('#fecha').oninput = pintar;
+$('#fecha').min = new Date().toLocaleDateString('en-CA');
+pintar();
 
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          ¿Qué días atienden arreglos rápidos? <span>+</span>
-        </button>
-        <div class="faq-answer">
-          Atendemos de <strong>lunes a sábado</strong>. Los días <strong>sábado</strong> damos prioridad a los arreglos rápidos (bastas, cambios de cierre y ajustes menores), mientras que de lunes a viernes trabajamos tanto arreglos como confecciones por encargo.
-        </div>
-      </div>
+/* Opiniones */
+const t = $('#testimonios');
+if (OPINIONES.length) {
+  t.className = 'tres';
+  OPINIONES.forEach(o => {
+    const d = document.createElement('div'); d.className = 'opinion';
+    const p = document.createElement('p'); p.textContent = `“${o.texto}”`;
+    const s = document.createElement('small'); s.textContent = `${o.nombre} · ${o.detalle}`;
+    d.append(p, s); t.append(d);
+  });
+} else {
+  t.innerHTML = '<div class="invita"><h3>¿Ya cosimos para ti?</h3><p>Cuéntanos cómo quedó tu prenda. Tu opinión ayuda a otros vecinos.</p><a class="btn btn-oro" target="_blank" rel="noopener" href="https://wa.me/51938752142?text=Hola%20Sra.%20Rosa,%20quiero%20dejar%20mi%20opinión:%20">Dejar mi opinión</a></div>';
+}
 
-      <div class="faq-item">
-        <button class="faq-question" onclick="toggleFaq(this)">
-          ¿Hacen pedidos por cantidad para negocios o colegios? <span>+</span>
-        </button>
-        <div class="faq-answer">
-          ¡Sí! Realizamos confecciones por cantidad de mandiles para comerciantes y uniformes o trajes de danza para grupos escolares. Entregamos cotización escrita con validez de 7 días.
-        </div>
-      </div>
-    </div>
-  </section>
+/* Menú móvil, sección activa y animaciones */
+const menu = $('#menu'), hamb = $('#hamb');
+hamb.onclick = () => hamb.setAttribute('aria-expanded', menu.classList.toggle('abierto'));
+menu.onclick = () => { menu.classList.remove('abierto'); hamb.setAttribute('aria-expanded', false); };
 
-  <!-- PIE DE PÁGINA -->
-  <footer id="contacto" class="footer">
-    <div class="footer-grid">
-      <div>
-        <h3>🧵 Taller “Hilos y Puntadas”</h3>
-        <p>Propietaria: <strong>Sra. Rosa Quispe Huamán</strong>. Confección y arreglos de ropa con maquinaria industrial, puntualidad y trato amable.</p>
-      </div>
-      <div>
-        <h3>🕒 Horarios de Atención</h3>
-        <ul>
-          <li><strong>Lunes a Viernes:</strong> Confecciones y arreglos</li>
-          <li><strong>Sábados:</strong> Día especial de arreglos rápidos</li>
-          <li><strong>Domingos:</strong> Cerrado</li>
-        </ul>
-      </div>
-      <div>
-        <h3>📲 Contacto Directo</h3>
-        <p>Envíanos un mensaje por WhatsApp al <strong>938 752 142</strong> para consultar disponibilidad o enviar tu cotización:</p>
-        <a href="https://wa.me/51938752142?text=Hola%20Sra.%20Rosa,%20quisiera%20más%20información%20sobre%20sus%20servicios" target="_blank" class="btn btn-whatsapp" style="margin-top: 10px; padding: 10px 20px; font-size: 0.9rem;">
-          Escribir por WhatsApp
-        </a>
-      </div>
-      <div>
-        <h3>📱 Nuestras Redes Sociales</h3>
-        <p>Síguenos para ver videos de confecciones, entregas y novedades del taller:</p>
-        <div class="social-buttons-footer">
-          <a href="https://www.instagram.com/hilosypuntadasofc/" target="_blank" rel="noopener noreferrer" class="btn-social-footer btn-instagram">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-            Instagram: @hilosypuntadasofc
-          </a>
-          <a href="https://www.tiktok.com/@hilos.y.puntadas4" target="_blank" rel="noopener noreferrer" class="btn-social-footer btn-tiktok">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-            TikTok: @hilos.y.puntadas4
-          </a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      © 2026 Taller de Costura “Hilos y Puntadas” • Todos los derechos reservados.
-    </div>
-  </footer>
+const activo = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) menu.querySelectorAll('a').forEach(a => a.classList.toggle('activo', a.hash === '#' + e.target.id));
+}), {rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id], footer[id]').forEach(s => activo.observe(s));
 
-  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
-  <a href="https://wa.me/51938752142?text=Hola%20Sra.%20Rosa,%20quisiera%20hacer%20una%20consulta%20de%20costura" target="_blank" class="floating-wsp">
-    💬 WhatsApp
-  </a>
-
-  <!-- SCRIPTS DE INTERACTIVIDAD -->
-  <script>
-    // 1. Filtro de categorías del catálogo
-    function filtrarCatalogo(categoria, boton) {
-      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-      boton.classList.add('active');
-
-      document.querySelectorAll('.service-card').forEach(card => {
-        if (categoria === 'todos' || card.dataset.category === categoria) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
-
-    // 2. Cotizador Multi-Prenda (inicia completamente vacío)
-    let listaCotizacion = [];
-
-    function renderizarCotizacion() {
-      const tbody = document.getElementById('tablaCotizacionBody');
-      tbody.innerHTML = '';
-      let total = 0;
-      let textoWhatsapp = 'Hola Sra. Rosa, quisiera cotizar el siguiente pedido desde su web:%0A';
-
-      if (listaCotizacion.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#64748b; padding: 20px;">Aún no has agregado servicios. Elige uno arriba o haz clic en "+ Cotizar" en el catálogo.</td></tr>';
-        textoWhatsapp = 'Hola Sra. Rosa, quisiera solicitar una cotización de costura.';
-      } else {
-        listaCotizacion.forEach((item, index) => {
-          const subtotal = item.precio * item.cantidad;
-          total += subtotal;
-          textoWhatsapp += `- ${item.cantidad} x ${item.nombre} (S/ ${subtotal.toFixed(2)})%0A`;
-
-          tbody.innerHTML += `
-            <tr>
-              <td><strong>${item.nombre}</strong></td>
-              <td>${item.cantidad}</td>
-              <td>S/ ${item.precio.toFixed(2)}</td>
-              <td><strong>S/ ${subtotal.toFixed(2)}</strong></td>
-              <td><button class="btn-remove" onclick="eliminarItem(${index})">✕</button></td>
-            </tr>
-          `;
-        });
-        textoWhatsapp += `%0A*Total referencial: S/ ${total.toFixed(2)}*`;
-      }
-
-      const adelanto = total / 2;
-      document.getElementById('totalGeneral').innerText = `S/ ${total.toFixed(2)}`;
-      document.getElementById('detalleAdelanto').innerText = `Adelanto sugerido (50%): S/ ${adelanto.toFixed(2)} | Saldo al entregar: S/ ${adelanto.toFixed(2)}`;
-      document.getElementById('enlaceWhatsappCotizacion').href = `https://wa.me/51938752142?text=${textoWhatsapp}`;
-    }
-
-    function agregarAlCotizador(nombre, precio, cantidad = 1) {
-      const existente = listaCotizacion.find(item => item.nombre === nombre);
-      if (existente) {
-        existente.cantidad += cantidad;
-      } else {
-        listaCotizacion.push({ nombre, precio, cantidad });
-      }
-      renderizarCotizacion();
-      document.getElementById('cotizador').scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function agregarDesdeFormulario() {
-      const selectVal = document.getElementById('selectServicio').value.split('|');
-      const nombre = selectVal[0];
-      const precio = parseFloat(selectVal[1]);
-      const cantidad = parseInt(document.getElementById('inputCantidad').value) || 1;
-      agregarAlCotizador(nombre, precio, cantidad);
-    }
-
-    function eliminarItem(index) {
-      listaCotizacion.splice(index, 1);
-      renderizarCotizacion();
-    }
-
-    // 3. Acordeón de Preguntas Frecuentes
-    function toggleFaq(boton) {
-      const item = boton.parentElement;
-      const signo = boton.querySelector('span');
-      item.classList.toggle('open');
-      signo.innerText = item.classList.contains('open') ? '−' : '+';
-    }
-
-    // Inicializar tabla vacía al cargar
-    renderizarCotizacion();
-  </script>
-
+const ver = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('visto'); ver.unobserve(e.target); }
+}), {threshold:.08});
+document.querySelectorAll('.aparece').forEach(el => ver.observe(el));
+</script>
 </body>
 </html>
