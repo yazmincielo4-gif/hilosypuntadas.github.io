@@ -31,10 +31,10 @@ section{padding:92px 0}
 .aviso b{color:var(--oro)}
 nav{position:sticky;top:0;z-index:50;background:rgba(42,26,18,.96);backdrop-filter:blur(8px);color:var(--crema)}
 .nav-in{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:16px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--titulo);font-size:1.35rem;font-weight:700;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--titulo);font-size:1.2rem;font-weight:700;white-space:nowrap}
 .logo svg{width:34px;height:34px;color:var(--oro)}
-.menu{display:flex;gap:20px;list-style:none;align-items:center}
-.menu a{text-decoration:none;font-size:.88rem;font-weight:600;color:var(--leche);padding:6px 0;border-bottom:2px dashed transparent;white-space:nowrap}
+.menu{display:flex;gap:14px;list-style:none;align-items:center}
+.menu a{text-decoration:none;font-size:.84rem;font-weight:600;color:var(--leche);padding:6px 0;border-bottom:2px dashed transparent;white-space:nowrap}
 .menu a:hover,.menu a.activo{color:#fff;border-color:var(--oro)}
 .redes{display:flex;gap:8px}
 .redes a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(234,217,195,.35);transition:.2s}
@@ -194,7 +194,7 @@ details p{padding:0 24px 20px;color:var(--suave)}
 .js .aparece{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
 .js .aparece.visto{opacity:1;transform:none}
 
-@media(max-width:1100px){
+@media(max-width:1160px){
   .hamb{display:block}
   .menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--espresso);flex-direction:column;padding:16px;gap:12px}
   .menu.abierto{display:flex}
@@ -247,7 +247,7 @@ details p{padding:0 24px 20px;color:var(--suave)}
     <ul class="menu" id="menu">
       <li><a href="#nosotros">Sobre Nosotros</a></li>
       <li><a href="#catalogo">Catálogo y Precios</a></li>
-      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#galeria">Nuestros Trabajos</a></li>
       <li><a href="#cotizador">Cotizador Online</a></li>
       <li><a href="#proceso">Cómo Trabajamos</a></li>
       <li><a href="#faq">Preguntas</a></li>
@@ -328,7 +328,7 @@ details p{padding:0 24px 20px;color:var(--suave)}
 
 <section id="galeria">
   <div class="wrap">
-    <div class="cab"><span class="sobre-titulo">Nuestro trabajo</span><h2>Galería del taller</h2><p>Toca una imagen para verla en grande.</p><div class="puntada"></div></div>
+    <div class="cab"><span class="sobre-titulo">Galería del taller</span><h2>Nuestros trabajos</h2><p>Toca una imagen para verla en grande.</p><div class="puntada"></div></div>
     <div class="galeria aparece">
       <button class="foto" data-foto="trabajo1" data-alt="Mandiles"><svg><use href="#i-mandil"/></svg><span>Mandiles</span></button>
       <button class="foto" data-foto="trabajo2" data-alt="Uniformes"><svg><use href="#i-uniforme"/></svg><span>Uniformes</span></button>
@@ -476,7 +476,7 @@ document.querySelectorAll('[data-foto]').forEach(caja => {
   const img = new Image();
   let k = 0;
   img.alt = caja.dataset.alt;
-  img.onload = () => caja.insertBefore(img, caja.querySelector('span'));
+  img.onload = () => { caja.querySelector(':scope > svg')?.remove(); caja.insertBefore(img, caja.querySelector('span')); };
   img.onerror = () => { if (++k < tipos.length) img.src = `img/${caja.dataset.foto}.${tipos[k]}`; };
   img.src = `img/${caja.dataset.foto}.${tipos[0]}`;
 });
